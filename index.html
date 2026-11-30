@@ -20,7 +20,7 @@
 <style>
 /* Redesign draft (Elsa, 2026-11-30). Quiet, light, Japanese-modern: rice-paper ground, ink text, pine green,
    lime only as a small accent. Big real photos carry the page; type does the rest. No phone number anywhere
-   (brand.md §2b / D-148) — every contact button reads CONTACT in the script, so one line switches channel. */
+   (brand.md §2b / D-148). Contact = the enquiry form at #contact (main) + Instagram DM (second). */
 :root{
   --paper:#f6f4ee;      /* page ground, warm white like the walls in the photos */
   --paper-2:#ecebe3;    /* alternate band */
@@ -239,6 +239,23 @@ details p{margin:0 0 20px;color:var(--stone);max-width:44em}
 .closing h2{font-size:clamp(28px,4vw,46px)}
 .closing h2 .en{color:#cfdccb}
 .closing p{color:#d5e0d1;margin:16px auto 30px;max-width:30em}
+.ask{max-width:640px;margin:0 auto;text-align:left;background:rgba(21,26,22,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);border-radius:var(--r);padding:clamp(20px,3.5vw,34px)}
+.ask .row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.ask label{display:block;font-size:14px;font-weight:700;color:#fff;margin-bottom:14px}
+.ask label small{font-weight:400;color:#b9cbb5;margin-left:4px}
+.ask label b{color:var(--lime)}
+.ask input,.ask select,.ask textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:46px;padding:10px 12px;border:1px solid rgba(255,255,255,.35);border-radius:var(--r);background:rgba(255,255,255,.94);color:var(--ink);font:inherit;font-size:16px}
+.ask textarea{min-height:88px;resize:vertical}
+.ask input:focus,.ask select:focus,.ask textarea:focus{outline:2px solid var(--lime);outline-offset:1px}
+.ask [aria-invalid="true"]{outline:2px solid #f0b36b}
+.ask .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ask .send{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:4px}
+.ask .send span{font-size:14px;color:#d5e0d1}
+.ask .send a,.ask .note a{color:#fff}
+.ask .note{font-size:12.5px;color:#b9cbb5;margin:14px 0 0;max-width:none;padding:0;background:none;border:0}
+.ask .msg{font-size:14px;color:var(--lime);min-height:1.4em;margin-top:10px}
+.ask .msg.err{color:#f0b36b}
+@media (max-width:640px){.ask .row{grid-template-columns:1fr}}
 
 footer{background:#151a16;color:#a9b3a6;font-size:14px;padding-block:44px calc(96px + env(safe-area-inset-bottom,0px))}
 footer a{color:#e3ebde}
@@ -261,7 +278,7 @@ footer .name{font-family:var(--latin);font-size:22px;color:#fff}
     <nav aria-label="页面">
       <a href="#start">远程报价</a><a href="#packages">套餐价钱</a><a href="#calc">算价钱</a><a href="#process">流程</a><a href="#area">服务地区</a><a href="#faq">常见问题</a>
     </nav>
-    <a class="btn sm" data-src="WEB-TOP" href="#contact">私讯我们</a>
+    <a class="btn sm" data-src="WEB-TOP" href="#contact">问我们</a>
   </div>
 </header>
 
@@ -275,7 +292,7 @@ footer .name{font-family:var(--latin);font-size:22px;color:#fff}
       </h1>
       <p>Lime Landscape Studio，雪隆的住宅花园设计与施工。从设计到完工验收，全程由 Lime 跟到底。</p>
       <div class="ctas">
-        <a class="btn light" data-src="WEB-HERO" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2Z"/></svg>发照片给我们，拿三档价钱</a>
+        <a class="btn light" data-src="WEB-HERO" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2Z"/></svg>问三档价钱</a>
         <a class="btn line" href="#packages">先看套餐价钱</a>
       </div>
     </div>
@@ -310,7 +327,7 @@ footer .name{font-family:var(--latin);font-size:22px;color:#fff}
         <div class="kicker">Remote quote</div>
         <h2>不用等我们上门，先拿价钱<span class="en">Get prices first, no site visit needed.</span></h2>
         <p class="lead">三样东西发给我们，我们回你 Good / Better / Best 三档价钱。</p>
-        <p style="margin-top:28px"><a class="btn" data-src="WEB-REMOTE" href="#contact">发照片给我们</a></p>
+        <p style="margin-top:28px"><a class="btn" data-src="WEB-REMOTE" href="#contact">留电话，我们来找你</a></p>
       </div>
       <div class="reveal">
         <ol class="steps">
@@ -387,7 +404,7 @@ footer .name{font-family:var(--latin);font-size:22px;color:#fff}
       <div class="kicker reveal">How it works</div>
       <h2 class="reveal">流程和付款<span class="en">How it works, and how you pay.</span></h2>
       <ol class="flow reveal">
-        <li><b>发照片</b><p>我们先给你三档价钱或一个范围。</p></li>
+        <li><b>留电话、发照片</b><p>网站留电话或 Instagram 私讯，发几张照片，我们先给你三档价钱或一个范围。</p></li>
         <li><b>上门看场</b><p>需要的话才去。预算 RM 3,000 以上免费，按区排日子。</p></li>
         <li><b>3D 效果图</b><p>客制项目：设计费到账后 7 天交图，确认后 3 天出报价。</p></li>
         <li><b>付款</b><p>RM 10k 以下 50% 确认、50% 开工前；RM 10k 以上 50% / 45% / 5%（完工当天）。</p></li>
@@ -410,7 +427,7 @@ footer .name{font-family:var(--latin);font-size:22px;color:#fff}
         <div class="day"><small>Thursday</small><b>礼拜四</b><p>Puchong · Cheras · Kajang · Bangi · Semenyih · Cyberjaya</p></div>
         <div class="day"><small>Saturday</small><b>礼拜六</b><p>Petaling Jaya · Subang · Kuala Lumpur，也给只有周末在家的屋主</p></div>
       </div>
-      <p class="fine">上面是看场的日子。Putrajaya、Gombak、Sepang、Kuala Langat、Kuala Selangor 也接，先私讯问。</p>
+      <p class="fine">上面是看场的日子。Putrajaya、Gombak、Sepang、Kuala Langat、Kuala Selangor 也接，先问我们。</p>
     </div>
   </section>
 
@@ -440,7 +457,7 @@ footer .name{font-family:var(--latin);font-size:22px;color:#fff}
         <details><summary>真草还是人造草好？</summary><p>看日照、预算，还有你有没有时间照顾。人造草不用剪；真草比较凉，排水要做好。看了照片我们会跟你讲哪个适合。</p></details>
         <details><summary>白卵石还是灰卵石？</summary><p>白卵石好看，但在马来西亚这种天气容易长青苔，所以我们一般推荐灰色。照片里的白卵石是那位屋主选的。</p></details>
         <details><summary>还没拿钥匙 / 还在装修，可以先问吗？</summary><p>可以。先发图则或照片给我们做计划，装修好了再定日子施工。</p></details>
-        <details><summary>做哪些地区？</summary><p>雪隆的有地房屋：Klang、Shah Alam、Puchong、PJ、Subang、KL、Cheras、Kajang、Semenyih、Cyberjaya 等。太远的地区先私讯问。</p></details>
+        <details><summary>做哪些地区？</summary><p>雪隆的有地房屋：Klang、Shah Alam、Puchong、PJ、Subang、KL、Cheras、Kajang、Semenyih、Cyberjaya 等。太远的地区先问我们。</p></details>
       </div>
     </div>
   </section>
@@ -448,10 +465,29 @@ footer .name{font-family:var(--latin);font-size:22px;color:#fff}
   <section class="closing" id="contact">
     <img src="img/after.jpg" alt="" loading="lazy" width="900" height="1125">
     <div class="wrap">
-      <div class="kicker" style="justify-content:center;color:#cfdccb">Start with three photos</div>
-      <h2>先发 3 张照片给我们<span class="en">Send three photos. We reply with three options.</span></h2>
-      <p>照片、大概尺寸、预算。我们回你 Good / Better / Best 三档价钱。</p>
-      <a class="btn light" data-src="WEB-CLOSING" href="#contact" id="closingBtn">私讯我们</a>
+      <div class="kicker" style="justify-content:center;color:#cfdccb">Ask us</div>
+      <h2>留个电话，我们来找你<span class="en">Leave your number. We'll get back to you.</span></h2>
+      <p>说说你想做什么。我们联系你之后，你再发几张照片和大概尺寸，我们回你 Good / Better / Best 三档价钱。</p>
+      <form class="ask" id="askForm" novalidate>
+        <div class="row">
+          <label>名字 <small>Name</small><input name="name" autocomplete="name" maxlength="60"></label>
+          <label>电话 <b aria-hidden="true">*</b> <small>Phone</small><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="012-345 6789" required></label>
+        </div>
+        <div class="row">
+          <label>地区 <small>Area</small><input name="area" autocomplete="address-level2" maxlength="60" placeholder="例：Puchong、Klang"></label>
+          <label>想做什么 <small>Interested in</small><select name="interest" id="askInterest"></select></label>
+        </div>
+        <label>留言 <small>Message (optional)</small><textarea name="message" rows="3" maxlength="800" placeholder="大概尺寸、预算、什么时候想做……"></textarea></label>
+        <!-- Honeypot: people never see it; bots that fill every field get dropped by the API. -->
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="src" value="WEB-CLOSING">
+        <div class="send">
+          <button class="btn light" type="submit" id="askBtn">送出 · Send</button>
+          <span>或 <a data-src="WEB-IG" href="#contact">Instagram 私讯我们</a>（可以直接发照片）</span>
+        </div>
+        <p class="note">送出即表示你同意我们用这个电话联系你，资料只用来回复你和报价，不给第三方。<a href="privacy.html">隐私政策</a></p>
+        <div class="msg" id="askMsg" role="status" aria-live="polite"></div>
+      </form>
     </div>
   </section>
 </main>
@@ -467,91 +503,146 @@ footer .name{font-family:var(--latin);font-size:22px;color:#fff}
   </div>
 </footer>
 
-<a class="btn float" data-src="WEB-FLOAT" href="#contact" aria-label="私讯 Lime Landscape Studio">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2Z"/></svg>私讯我们
+<a class="btn float" data-src="WEB-FLOAT" href="#contact" aria-label="问 Lime Landscape Studio">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2Z"/></svg>问我们
 </a>
 
 <script>
-// CONTACT: every contact button goes through here. Lime has no WhatsApp number of its own yet (D-201 ⑫) and the
-// old site's number was MGL's (D-148), so the draft opens an Instagram DM to @limelandscapestudio.
-// When Lime's own number is live, set type:"wa" and number — the WEB-… source code then pre-fills the message.
-var CONTACT = { type: "ig", ig: "limelandscapestudio", number: "" };
+// CONTACT. The enquiry form is the main way in (Tommy 11/30): it posts to Lime OS, which saves a LIME_OWN lead
+// (T0435, Neo). Instagram DM is the second way, for people who want to send photos first. No phone number
+// anywhere: Lime has no WhatsApp number of its own (D-201 ⑫) and the old site's number was not Lime's (D-148).
+var CONTACT = { ig: "limelandscapestudio" };
+// Neo sets this to the Lime OS endpoint when T0435 is live. Empty = the form does not send (draft).
+var FORM_ENDPOINT = "";
+// Selling prices come from Lime OS GET /api/public/lime-prices (T0435, Neo), built from packages.ts, so there is
+// one source. Prices only, never costs. Until the URL is set, the local prices.json copy (same shape) is used.
+var PRICES_URL = "prices.json";
 
-function contactUrl(text) {
-  if (CONTACT.type === "wa" && CONTACT.number) return "https://wa.me/" + CONTACT.number + "?text=" + encodeURIComponent(text);
-  return "https://ig.me/m/" + CONTACT.ig;
+var askForm = document.getElementById("askForm");
+var askInterest = document.getElementById("askInterest");
+
+// Every "ask" button carries a WEB-… source code. Buttons go to the form and leave the code on it, so Lime OS
+// knows which button the lead came from; the Instagram link opens a DM instead.
+function wireAsk(a) {
+  var src = a.getAttribute("data-src");
+  if (src === "WEB-IG") {
+    a.href = "https://ig.me/m/" + CONTACT.ig; a.target = "_blank"; a.rel = "noopener";
+    return;
+  }
+  a.href = "#contact";
+  a.addEventListener("click", function () {
+    askForm.elements.src.value = src;
+    var m = /^WEB-PKG-(\w+)$/.exec(src);
+    if (m) askInterest.value = "PKG-" + m[1];
+    else if (src === "WEB-CUSTOM") askInterest.value = "CUSTOM";
+  });
 }
-document.querySelectorAll("[data-src]").forEach(function (a) {
-  a.href = contactUrl("Hi Lime，我在网站看到，想问花园（" + a.getAttribute("data-src") + "）");
-  a.target = "_blank";
-  a.rel = "noopener";
-});
+document.querySelectorAll("[data-src]").forEach(wireAsk);
 
-// Package prices = Lime OS packages.ts / LIME_PRICE_GUIDE; extra-area rates = WEB_ESTIMATE (D-145, D-155, D-198 ②).
-// Checked against web/src/lib/packages.ts 2026-11-30. Neo will replace this block with a JSON built from packages.ts,
-// so there is only one source. Prices only, never costs.
+// Words for each package live here; numbers come from the price JSON. Keys = the JSON's package keys.
 var P = {
-  whole: { name: "新屋整院", en: "Whole new-home garden", star: "新屋最推荐", std: 450, size: "约 450 sqft · 前院加侧院，一次做好", dims: [30, 15], price: [6900, 8100, 9400], extra: [16, 18.5, 20], fixed: [100, 300, 0], tiers: ["菲律宾草 + 侧院卵石踏石", "日本草 + 天然石纹踏石 + 植物", "人造草 + 植物 + 狐尾椰 + 花盆"] },
-  front: { name: "前院人造草 + 卵石", en: "Front yard: artificial grass + pebbles", std: 200, size: "约 200 sqft · 不用剪草，下雨不怕泥", dims: [20, 10], price: [2500, 2800, 3400], extra: [13, 14.5, 16], fixed: [100, 150, 100], tiers: ["人造草 + 灰卵石带 + 不锈钢收边", "再加踏步石板、一排矮绿篱", "大石板、绿篱、棕竹、花盆"] },
-  side: { name: "侧院踏石 + 植物", en: "Side yard: stepping stones + plants", std: 150, size: "约 150 sqft · 窄长的侧院变成可以走的小径", dims: [30, 5], price: [3600, 4200, 4800], extra: [25, 29.5, 30.5], fixed: [50, 0, 0], tiers: ["灰卵石 + 圆形踏步石 + 麦冬", "天然石纹踏步石 + 金边麦冬 + 黄金榕", "再加蕨类、细叶棕竹、花盆"] },
-  grass: { name: "种草 + 排水", en: "Real grass + drainage", std: 300, size: "约 300 sqft · 先做排水，草才不会烂根", dims: [20, 15], price: [1900, 2600, 3200], extra: [7, 9, 11], fixed: [200, 150, 300], tiers: ["菲律宾草 + 排水管", "日本草 + 排水管", "日本草 + 加长排水 + 草地收边"] }
+  whole: { name: "新屋整院", en: "Whole new-home garden", star: "新屋最推荐", size: "约 450 sqft · 前院加侧院，一次做好", dims: [30, 15], tiers: ["菲律宾草 + 侧院卵石踏石", "日本草 + 天然石纹踏石 + 植物", "人造草 + 植物 + 狐尾椰 + 花盆"] },
+  front: { name: "前院人造草 + 卵石", en: "Front yard: artificial grass + pebbles", size: "约 200 sqft · 不用剪草，下雨不怕泥", dims: [20, 10], tiers: ["人造草 + 灰卵石带 + 不锈钢收边", "再加踏步石板、一排矮绿篱", "大石板、绿篱、棕竹、花盆"] },
+  side: { name: "侧院踏石 + 植物", en: "Side yard: stepping stones + plants", size: "约 150 sqft · 窄长的侧院变成可以走的小径", dims: [30, 5], tiers: ["灰卵石 + 圆形踏步石 + 麦冬", "天然石纹踏步石 + 金边麦冬 + 黄金榕", "再加蕨类、细叶棕竹、花盆"] },
+  grass: { name: "种草 + 排水", en: "Real grass + drainage", size: "约 300 sqft · 先做排水，草才不会烂根", dims: [20, 15], tiers: ["菲律宾草 + 排水管", "日本草 + 排水管", "日本草 + 加长排水 + 草地收边"] }
 };
 var TIERS = ["Good", "Better", "Best"];
 function money(x) { return "RM " + x.toLocaleString("en-MY"); }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-// Package cards and calculator chips are drawn from P, so a price lives in one place on this page.
+// Interest options for the form.
 (function () {
-  var html = "", chips = "";
-  Object.keys(P).forEach(function (k, i) {
-    var p = P[k];
-    html += '<article class="pkg reveal' + (p.star ? " star" : "") + '">' + (p.star ? '<span class="tag">' + esc(p.star) + "</span>" : "") +
+  var o = '<option value="">还不确定 / Not sure yet</option>';
+  Object.keys(P).forEach(function (k) { o += '<option value="PKG-' + k.toUpperCase() + '">' + esc(P[k].name) + "</option>"; });
+  o += '<option value="CUSTOM">客制设计 / Custom design</option>';
+  askInterest.innerHTML = o;
+})();
+
+// Package cards + calculator, drawn once prices.json is in. If it fails, cards show words only and the
+// calculator says to ask; the page never shows a price that did not come from Lime OS.
+var calcMsg = "";
+function drawPackages(J) {
+  var html = "", chips = "", keys = Object.keys(P).filter(function (k) { return !J || J.packages[k]; });
+  keys.forEach(function (k, i) {
+    var p = P[k], j = J && J.packages[k];
+    html += '<article class="pkg reveal in' + (p.star ? " star" : "") + '">' + (p.star ? '<span class="tag">' + esc(p.star) + "</span>" : "") +
       "<h3>" + esc(p.name) + '<span class="en">' + esc(p.en) + "</span></h3>" +
       '<div class="size">' + esc(p.size) + "</div>" +
-      '<div class="tiers">' + p.price.map(function (v, t) { return "<div><small>" + TIERS[t] + "</small><strong>" + money(v) + "</strong><span>" + esc(p.tiers[t]) + "</span></div>"; }).join("") + "</div>" +
+      '<div class="tiers">' + TIERS.map(function (t, ti) { return "<div><small>" + t + "</small><strong>" + (j ? money(j.price[ti]) : "问我们") + "</strong><span>" + esc(p.tiers[ti]) + "</span></div>"; }).join("") + "</div>" +
       '<a class="btn sm line" data-src="WEB-PKG-' + k.toUpperCase() + '" href="#contact">问' + esc(p.name) + "</a></article>";
     chips += '<label><input type="radio" name="pkg" value="' + k + '"' + (i === 0 ? " checked" : "") + "><span>" + esc(p.name) + "</span></label>";
   });
   document.getElementById("pkgs").innerHTML = html;
   document.getElementById("pkgChips").innerHTML = chips;
-  document.querySelectorAll("#pkgs [data-src]").forEach(function (a) {
-    a.href = contactUrl("Hi Lime，我在网站看到，想问花园（" + a.getAttribute("data-src") + "）");
-    a.target = "_blank"; a.rel = "noopener";
-  });
-})();
+  document.querySelectorAll("#pkgs [data-src]").forEach(wireAsk);
+  if (J) startCalc(J); else document.getElementById("amt").textContent = "问我们";
+}
 
 // Budget calculator. Standard area = the listed price; smaller areas keep it. Bigger = price + fixed + per-sqft × extra,
-// rounded up to RM50, minimum RM1,500 — same as the live site and Lime OS WEB_ESTIMATE.
-(function () {
+// rounded up to RM50, with a minimum; the numbers come from the price JSON (Lime OS WEB_ESTIMATE, MINIMUM_SEN).
+function startCalc(J) {
   var f = document.getElementById("calcForm"), len = document.getElementById("len"), wid = document.getElementById("wid");
-  var lastPkg = null, lastMsg = "";
+  var lastPkg = null;
   function val(n) { var e = f.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : null; }
-  function up50(x) { return Math.ceil(x / 50) * 50; }
+  function up(x) { return Math.ceil(x / 50) * 50; }
   function update() {
-    var k = val("pkg"), t = +val("tier"), p = P[k];
+    var k = val("pkg"), ti = +val("tier"), t = TIERS[ti], p = P[k], j = J.packages[k];
     if (k !== lastPkg) { len.value = p.dims[0]; wid.value = p.dims[1]; lastPkg = k; }
     var a = Math.max(0, (+len.value || 0) * (+wid.value || 0));
-    var area = a || p.std, extra = Math.max(0, Math.ceil(area) - p.std);
-    var total = Math.max(1500, up50(p.price[t] + (extra > 0 ? p.fixed[t] + extra * p.extra[t] : 0)));
+    var area = a || j.std, extra = Math.max(0, Math.ceil(area) - j.std);
+    var total = Math.max(J.minimumRm, up(j.price[ti] + (extra > 0 ? j.fixed[ti] + extra * j.extra[ti] : 0)));
     document.getElementById("sqft").textContent = a ? "≈ " + Math.round(a) + " sqft" : "";
-    document.getElementById("tierNote").textContent = TIERS[t] + "：" + p.tiers[t];
+    document.getElementById("tierNote").textContent = t + "：" + p.tiers[ti];
     document.getElementById("amt").textContent = "约 " + money(total);
     document.getElementById("why").textContent = extra > 0
-      ? "标准 " + p.std + " sqft " + money(p.price[t]) + "，多出约 " + Math.round(extra) + " sqft"
-      : "标准面积 " + p.std + " sqft 以内的价钱";
+      ? "标准 " + j.std + " sqft " + money(j.price[ti]) + "，多出约 " + Math.round(extra) + " sqft"
+      : "标准面积 " + j.std + " sqft 以内的价钱";
     document.getElementById("calcDone").textContent = "";
-    lastMsg = "Hi Lime，我在网站算了：" + p.name + " " + TIERS[t] + "，约 " + Math.round(area) + " sqft，约 " + money(total) + "。想发照片给你们看（WEB-CALC）";
+    calcMsg = "网站算价：" + p.name + " " + t + "，约 " + Math.round(area) + " sqft，约 " + money(total);
+    f.dataset.pkg = k;
   }
-  // Instagram DMs can't be pre-filled, so the estimate is copied first and the visitor pastes it.
-  document.getElementById("calcSend").addEventListener("click", function () {
-    var done = document.getElementById("calcDone");
-    var go = function () { window.open(contactUrl(lastMsg), "_blank", "noopener"); };
-    if (CONTACT.type === "wa") return go();
-    if (navigator.clipboard) navigator.clipboard.writeText(lastMsg).then(function () { done.textContent = "已复制这个价钱，打开私讯后贴上就好。"; go(); }, go);
-    else go();
-  });
   f.addEventListener("input", update); f.addEventListener("change", update); update();
-})();
+}
+
+// "Send this estimate" fills the form instead of opening a chat.
+document.getElementById("calcSend").addEventListener("click", function () {
+  if (!calcMsg) return;
+  askForm.elements.src.value = "WEB-CALC";
+  askForm.elements.message.value = calcMsg + (askForm.elements.message.value ? "\n" + askForm.elements.message.value : "");
+  var k = document.getElementById("calcForm").dataset.pkg; if (k) askInterest.value = "PKG-" + k.toUpperCase();
+  document.getElementById("calcDone").textContent = "已经帮你填进下面的表单，留个电话就好。";
+  document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+  setTimeout(function () { askForm.elements.phone.focus({ preventScroll: true }); }, 600);
+});
+
+fetch(PRICES_URL, { cache: "no-cache" })
+  .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(drawPackages, function () { drawPackages(null); });
+
+// Enquiry form. Phone is the only required field: a Malaysian number, 0 + 8 to 11 digits (or +60 …).
+askForm.addEventListener("submit", function (e) {
+  e.preventDefault();
+  var f = askForm, msg = document.getElementById("askMsg"), btn = document.getElementById("askBtn");
+  var digits = f.elements.phone.value.replace(/[^\d+]/g, "").replace(/^\+?60/, "0").replace(/\D/g, "");
+  msg.className = "msg";
+  if (!/^0\d{8,11}$/.test(digits)) {
+    f.elements.phone.setAttribute("aria-invalid", "true"); f.elements.phone.focus();
+    msg.className = "msg err"; msg.textContent = "请填你的手机号码，例：012-345 6789。"; return;
+  }
+  f.elements.phone.removeAttribute("aria-invalid");
+  if (!FORM_ENDPOINT) { msg.className = "msg err"; msg.textContent = "表单还没开通。请先用 Instagram 私讯我们，谢谢。"; return; }
+  var body = {
+    name: f.elements.name.value.trim(), phone: f.elements.phone.value.trim(), area: f.elements.area.value.trim(),
+    interest: f.elements.interest.value, message: f.elements.message.value.trim(),
+    src: f.elements.src.value, website: f.elements.website.value, page: location.pathname
+  };
+  btn.disabled = true; msg.textContent = "送出中…";
+  fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); })
+    .then(function () { f.reset(); msg.textContent = "收到了，谢谢！我们会用你留的电话联系你。"; },
+          function () { msg.className = "msg err"; msg.textContent = "没送出去，请再试一次，或用 Instagram 私讯我们。"; })
+    .then(function () { btn.disabled = false; });
+});
 
 // Header turns solid after the hero; sections fade in once.
 (function () {

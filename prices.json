@@ -1,0 +1,88 @@
+{
+ "_note": "Local preview copy in the shape of Lime OS /api/public/lime-prices (T0435). Selling prices only.",
+ "currency": "MYR",
+ "tiers": [
+  "Good",
+  "Better",
+  "Best"
+ ],
+ "minimumRm": 1500,
+ "packages": {
+  "front": {
+   "code": "WEB-PKG-FRONT",
+   "std": 200,
+   "price": [
+    2500,
+    2800,
+    3400
+   ],
+   "extra": [
+    13,
+    14.5,
+    16
+   ],
+   "fixed": [
+    100,
+    150,
+    100
+   ]
+  },
+  "side": {
+   "code": "WEB-PKG-SIDE",
+   "std": 150,
+   "price": [
+    3600,
+    4200,
+    4800
+   ],
+   "extra": [
+    25,
+    29.5,
+    30.5
+   ],
+   "fixed": [
+    50,
+    0,
+    0
+   ]
+  },
+  "grass": {
+   "code": "WEB-PKG-GRASS",
+   "std": 300,
+   "price": [
+    1900,
+    2600,
+    3200
+   ],
+   "extra": [
+    7,
+    9,
+    11
+   ],
+   "fixed": [
+    200,
+    150,
+    300
+   ]
+  },
+  "whole": {
+   "code": "WEB-PKG-WHOLE",
+   "std": 450,
+   "price": [
+    6900,
+    8100,
+    9400
+   ],
+   "extra": [
+    16,
+    18.5,
+    20
+   ],
+   "fixed": [
+    100,
+    300,
+    0
+   ]
+  }
+ }
+}
