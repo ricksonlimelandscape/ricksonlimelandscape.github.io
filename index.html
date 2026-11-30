@@ -470,7 +470,7 @@ footer .name{font-family:var(--latin);font-size:22px;color:#fff}
       <p>说说你想做什么。我们联系你之后，你再发几张照片和大概尺寸，我们回你 Good / Better / Best 三档价钱。</p>
       <form class="ask" id="askForm" novalidate>
         <div class="row">
-          <label>名字 <small>Name</small><input name="name" autocomplete="name" maxlength="60"></label>
+          <label>名字 <b aria-hidden="true">*</b> <small>Name</small><input name="name" autocomplete="name" maxlength="60" required></label>
           <label>电话 <b aria-hidden="true">*</b> <small>Phone</small><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="012-345 6789" required></label>
         </div>
         <div class="row">
@@ -480,7 +480,7 @@ footer .name{font-family:var(--latin);font-size:22px;color:#fff}
         <label>留言 <small>Message (optional)</small><textarea name="message" rows="3" maxlength="800" placeholder="大概尺寸、预算、什么时候想做……"></textarea></label>
         <!-- Honeypot: people never see it; bots that fill every field get dropped by the API. -->
         <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <input type="hidden" name="src" value="WEB-CLOSING">
+        <input type="hidden" name="source" value="WEB-CLOSING">
         <div class="send">
           <button class="btn light" type="submit" id="askBtn">送出 · Send</button>
           <span>或 <a data-src="WEB-IG" href="#contact">Instagram 私讯我们</a>（可以直接发照片）</span>
@@ -512,8 +512,11 @@ footer .name{font-family:var(--latin);font-size:22px;color:#fff}
 // (T0435, Neo). Instagram DM is the second way, for people who want to send photos first. No phone number
 // anywhere: Lime has no WhatsApp number of its own (D-201 ⑫) and the old site's number was not Lime's (D-148).
 var CONTACT = { ig: "limelandscapestudio" };
-// Neo sets this to the Lime OS endpoint when T0435 is live. Empty = the form does not send (draft).
+// Lime OS POST /api/public/lime-enquiry (T0435, Neo). Neo sets the full URL when it is live; empty = the form
+// does not send (draft). Fields: name, phone, area, source, message, t, website. The API only accepts this
+// site's origin, so a failed send always falls back to "Instagram DM us".
 var FORM_ENDPOINT = "";
+var OPENED_AT = Date.now();
 // Selling prices come from Lime OS GET /api/public/lime-prices (T0435, Neo), built from packages.ts, so there is
 // one source. Prices only, never costs. Until the URL is set, the local prices.json copy (same shape) is used.
 var PRICES_URL = "prices.json";
@@ -531,7 +534,7 @@ function wireAsk(a) {
   }
   a.href = "#contact";
   a.addEventListener("click", function () {
-    askForm.elements.src.value = src;
+    askForm.elements.source.value = src;
     var m = /^WEB-PKG-(\w+)$/.exec(src);
     if (m) askInterest.value = "PKG-" + m[1];
     else if (src === "WEB-CUSTOM") askInterest.value = "CUSTOM";
@@ -607,7 +610,7 @@ function startCalc(J) {
 // "Send this estimate" fills the form instead of opening a chat.
 document.getElementById("calcSend").addEventListener("click", function () {
   if (!calcMsg) return;
-  askForm.elements.src.value = "WEB-CALC";
+  askForm.elements.source.value = "WEB-CALC";
   askForm.elements.message.value = calcMsg + (askForm.elements.message.value ? "\n" + askForm.elements.message.value : "");
   var k = document.getElementById("calcForm").dataset.pkg; if (k) askInterest.value = "PKG-" + k.toUpperCase();
   document.getElementById("calcDone").textContent = "已经帮你填进下面的表单，留个电话就好。";
@@ -619,28 +622,40 @@ fetch(PRICES_URL, { cache: "no-cache" })
   .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(drawPackages, function () { drawPackages(null); });
 
-// Enquiry form. Phone is the only required field: a Malaysian number, 0 + 8 to 11 digits (or +60 …).
+// Enquiry form. Name and phone are required; phone is a Malaysian number, 0 + 8 to 11 digits (or +60 …).
+// The "interested in" choice goes into the message, since the API keeps the button code in source.
+function fieldErr(name, text) {
+  var f = askForm, msg = document.getElementById("askMsg"), el = f.elements[name];
+  if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); }
+  msg.className = "msg err"; msg.textContent = text;
+}
 askForm.addEventListener("submit", function (e) {
   e.preventDefault();
   var f = askForm, msg = document.getElementById("askMsg"), btn = document.getElementById("askBtn");
-  var digits = f.elements.phone.value.replace(/[^\d+]/g, "").replace(/^\+?60/, "0").replace(/\D/g, "");
+  ["name", "phone"].forEach(function (n) { f.elements[n].removeAttribute("aria-invalid"); });
   msg.className = "msg";
-  if (!/^0\d{8,11}$/.test(digits)) {
-    f.elements.phone.setAttribute("aria-invalid", "true"); f.elements.phone.focus();
-    msg.className = "msg err"; msg.textContent = "请填你的手机号码，例：012-345 6789。"; return;
-  }
-  f.elements.phone.removeAttribute("aria-invalid");
+  if (!f.elements.name.value.trim()) return fieldErr("name", "请填你的名字。");
+  var digits = f.elements.phone.value.replace(/[^\d+]/g, "").replace(/^\+?60/, "0").replace(/\D/g, "");
+  if (!/^0\d{8,11}$/.test(digits)) return fieldErr("phone", "请填你的手机号码，例：012-345 6789。");
   if (!FORM_ENDPOINT) { msg.className = "msg err"; msg.textContent = "表单还没开通。请先用 Instagram 私讯我们，谢谢。"; return; }
+  var sel = askInterest.options[askInterest.selectedIndex], interest = askInterest.value ? "想做：" + sel.text : "";
+  var text = f.elements.message.value.trim();
   var body = {
     name: f.elements.name.value.trim(), phone: f.elements.phone.value.trim(), area: f.elements.area.value.trim(),
-    interest: f.elements.interest.value, message: f.elements.message.value.trim(),
-    src: f.elements.src.value, website: f.elements.website.value, page: location.pathname
+    source: f.elements.source.value || "WEB-FORM", message: [interest, text].filter(Boolean).join("\n"),
+    t: Date.now() - OPENED_AT, website: f.elements.website.value
   };
   btn.disabled = true; msg.textContent = "送出中…";
   fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); })
-    .then(function () { f.reset(); msg.textContent = "收到了，谢谢！我们会用你留的电话联系你。"; },
-          function () { msg.className = "msg err"; msg.textContent = "没送出去，请再试一次，或用 Instagram 私讯我们。"; })
+    .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, j: j }; }); })
+    .then(function (x) {
+      // Our own success words: the page never promises WhatsApp (Lime has no number of its own).
+      if (x.s >= 200 && x.s < 300 && x.j.ok !== false) { f.reset(); msg.textContent = "收到了，谢谢！我们会用你留的电话联系你。"; return; }
+      if (x.s === 400 && x.j.field && f.elements[x.j.field]) return fieldErr(x.j.field, x.j.error || "这一栏请再检查一下。");
+      if (x.s === 429) { msg.className = "msg err"; msg.textContent = "送出太多次了，请稍后再试，或用 Instagram 私讯我们。"; return; }
+      throw new Error(x.s);
+    })
+    .catch(function () { msg.className = "msg err"; msg.textContent = "没送出去，请用 Instagram 私讯我们，谢谢。"; })
     .then(function () { btn.disabled = false; });
 });
 
