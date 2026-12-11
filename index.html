@@ -509,10 +509,10 @@ footer .name{font-family:var(--latin);font-size:22px;color:#fff}
 // (T0435, Neo). Instagram DM is the second way, for people who want to send photos first. No phone number
 // anywhere: Lime has no WhatsApp number of its own (D-201 ⑫) and the old site's number was not Lime's (D-148).
 var CONTACT = { ig: "limelandscapestudio" };
-// Lime OS POST /api/public/lime-enquiry (T0435, Neo). Neo sets the full URL when it is live; empty = the form
-// does not send (draft). Fields: name, phone, area, source, message, t, website. The API only accepts this
-// site's origin, so a failed send always falls back to "Instagram DM us".
-var FORM_ENDPOINT = "";
+// Lime OS POST /api/public/lime-enquiry (T0435, T452, Neo 12/11): live.
+// Fields: name, phone, area, source, message, t, website. The API only accepts this site's origin,
+// so a failed send always falls back to "Instagram DM us".
+var FORM_ENDPOINT = "https://lime-os.vercel.app/api/public/lime-enquiry";
 var OPENED_AT = Date.now();
 // Selling prices come from Lime OS GET /api/public/lime-prices (T0435, Neo), built from packages.ts, so there is
 // one source. Prices only, never costs. Until the URL is set, the local prices.json copy (same shape) is used.
@@ -649,7 +649,7 @@ askForm.addEventListener("submit", function (e) {
       // Our own success words: the page never promises WhatsApp (Lime has no number of its own).
       if (x.s >= 200 && x.s < 300 && x.j.ok !== false) { f.reset(); msg.textContent = "收到了，谢谢！我们会用你留的电话联系你。"; return; }
       if (x.s === 400 && x.j.field && f.elements[x.j.field]) return fieldErr(x.j.field, x.j.error || "这一栏请再检查一下。");
-      if (x.s === 429) { msg.className = "msg err"; msg.textContent = "送出太多次了，请稍后再试，或用 Instagram 私讯我们。"; return; }
+      if (x.s === 429) { msg.className = "msg err"; msg.textContent = (x.j && typeof x.j.error === "string" && x.j.error.trim()) ? x.j.error : "送出太多次了，请稍后再试，或用 Instagram 私讯我们。"; return; }
       throw new Error(x.s);
     })
     .catch(function () { msg.className = "msg err"; msg.textContent = "没送出去，请用 Instagram 私讯我们，谢谢。"; })
